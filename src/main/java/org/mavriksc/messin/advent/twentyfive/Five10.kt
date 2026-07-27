@@ -9,6 +9,6 @@ fun main() {
     day10partTwo(input)
 }
 
-fun day10partOne(input: List<String>): Nothing = TODO("Implement part one")
+fun day10partOne(input: List<String>) {}
 
-fun day10partTwo(input: List<String>): Nothing = TODO("Implement part two")
+fun day10partTwo(input: List<String>) {}

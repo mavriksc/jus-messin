@@ -46,9 +46,9 @@ fun main() {
     day${day}partTwo(input)
 }
 
-fun day${day}partOne(input: List<String>): Nothing = TODO(\"Implement part one\")
+fun day${day}partOne(input: List<String>) {}
 
-fun day${day}partTwo(input: List<String>): Nothing = TODO(\"Implement part two\")
+fun day${day}partTwo(input: List<String>) {}
 """
         sampleFile.text = ''
         inputFile.text = ''
