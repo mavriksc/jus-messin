@@ -6,53 +6,28 @@ import kotlin.math.sqrt
 fun main() {
     val sampleOrInput = "input"
     val input = "advent/five/${sampleOrInput}8.txt".readFile()
-    var minx = Long.MAX_VALUE
-    var maxx = Long.MIN_VALUE
-    var miny = Long.MAX_VALUE
-    var maxy = Long.MIN_VALUE
-    var minz = Long.MAX_VALUE
-    var maxz = Long.MIN_VALUE
-    val points = mutableListOf<ThreeDPos>()
-    input.map { line -> line.split(",").map { it.toLong() } }
-        .forEach {
-            points.add(ThreeDPos(it[0], it[1], it[2]))
-            minx = minOf(minx, it[0])
-            maxx = maxOf(maxx, it[0])
-            miny = minOf(miny, it[1])
-            maxy = maxOf(maxy, it[1])
-            minz = minOf(minz, it[2])
-            maxz = maxOf(maxz, it[2])
-        }
-    val root = OctTree(ThreeDBounds(minx, maxx, miny, maxy, minz, maxz))
-    root.addAll(points)
+    fiveEightPartOne(input)
+    fiveEightPartTwo(input)
+}
+
+private fun fiveEightPartOne(input: List<String>) {
+    val (points, root) = parseInput(input)
     val connections = mutableSetOf<Pair<ThreeDPos, ThreeDPos>>()
     do {
-        val shortest = root.leaves().flatMap { leaf ->
-            leaf.points.map { current ->
-                var closest: ThreeDPos? = null
-                var closestDistSquared = Long.MAX_VALUE
-                root.queryBounds(leaf.bounds.lookAround())
-                    .filter {
-                        it != current && !connections.contains(
-                            Pair(
-                                current,
-                                it
-                            )
-                        ) && !connections.contains(Pair(it, current))
-                    }
-                    .forEach { other ->
-                        val distSquared = current.distanceSquared(other)
-                        if (distSquared < closestDistSquared) {
-                            closest = other
-                            closestDistSquared = distSquared
-                        }
-                    }
-                Pair(Pair(current, closest!!), closestDistSquared)
-            }
-        }.minBy { it.second }
-        connections.add(shortest.first)
+        shortestPairs(root, connections)
     } while (connections.size < 1000)
+    val networks = buildNetworks(connections)
+    val connectedPoints = networks.flatMap { it.points() }.toSet()
+    val networkSizes = networks.map { it.size() } + List(points.count { it !in connectedPoints }) { 1 }
+    println(networkSizes.sortedDescending().take(3).reduce { a, b -> a * b })
+}
+
+private fun buildNetworks(
+    connections: MutableSet<Pair<ThreeDPos, ThreeDPos>>,
+    prevRound: Set<Node> = emptySet()
+): MutableSet<Node> {
     val networks = mutableSetOf<Node>()
+    networks.addAll(prevRound)
     connections.forEach { pair ->
         val nodes = networks.filter { it.contains(pair.first) || it.contains(pair.second) }
         when (nodes.size) {
@@ -73,9 +48,103 @@ fun main() {
             }
         }
     }
-    val connectedPoints = networks.flatMap { it.points() }.toSet()
-    val networkSizes = networks.map { it.size() } + List(points.count { it !in connectedPoints }) { 1 }
-    println(networkSizes.sortedDescending().take(3).reduce { a, b -> a * b })
+    return networks
+}
+
+private fun shortestPairs(
+    root: OctTree,
+    connections: MutableSet<Pair<ThreeDPos, ThreeDPos>>
+) {
+    val shortest = root.leaves().flatMap { leaf ->
+        leaf.points.map { current ->
+            var closest: ThreeDPos? = null
+            var closestDistSquared = Long.MAX_VALUE
+            root.queryBounds(leaf.bounds.lookAround())
+                .filter {
+                    it != current && !connections.contains(
+                        Pair(
+                            current,
+                            it
+                        )
+                    ) && !connections.contains(Pair(it, current))
+                }
+                .forEach { other ->
+                    val distSquared = current.distanceSquared(other)
+                    if (distSquared < closestDistSquared) {
+                        closest = other
+                        closestDistSquared = distSquared
+                    }
+                }
+            Pair(Pair(current, closest!!), closestDistSquared)
+        }
+    }.minBy { it.second }
+    connections.add(shortest.first)
+}
+
+
+fun fiveEightPartTwo(input: List<String>) {
+    val (points, _) = parseInput(input)
+    val networks = points.map { Node(it) }.toMutableSet()
+    val last = pointPairsByDistance(points)
+        .first { pair ->
+            connectNetworks(networks, pair)
+            networks.size == 1
+        }
+    val answer = last.first.x * last.second.x
+    println(answer)
+
+}
+
+private fun pointPairsByDistance(points: List<ThreeDPos>): Sequence<Pair<ThreeDPos, ThreeDPos>> {
+    return points.asSequence()
+        .flatMapIndexed { index, point ->
+            points.asSequence()
+                .drop(index + 1)
+                .map { other -> Pair(Pair(point, other), point.distanceSquared(other)) }
+        }
+        .sortedBy { it.second }
+        .map { it.first }
+}
+
+private fun connectNetworks(
+    networks: MutableSet<Node>,
+    pair: Pair<ThreeDPos, ThreeDPos>
+): Boolean {
+    val nodes = networks.filter { it.contains(pair.first) || it.contains(pair.second) }
+    return when (nodes.size) {
+        2 -> {
+            nodes[0].join(nodes[1])
+            networks.remove(nodes[1])
+            true
+        }
+
+        1 -> false
+
+        else -> error("Expected both points to already be represented in a network: $pair")
+    }
+}
+
+private fun parseInput(input: List<String>): Pair<MutableList<ThreeDPos>, OctTree> {
+    var minx = Long.MAX_VALUE
+    var maxx = Long.MIN_VALUE
+    var miny = Long.MAX_VALUE
+    var maxy = Long.MIN_VALUE
+    var minz = Long.MAX_VALUE
+    var maxz = Long.MIN_VALUE
+    val points = mutableListOf<ThreeDPos>()
+    input.map { line -> line.split(",").map { it.toLong() } }
+        .forEach {
+            points.add(ThreeDPos(it[0], it[1], it[2]))
+            minx = minOf(minx, it[0])
+            maxx = maxOf(maxx, it[0])
+            miny = minOf(miny, it[1])
+            maxy = maxOf(maxy, it[1])
+            minz = minOf(minz, it[2])
+            maxz = maxOf(maxz, it[2])
+        }
+    val root = OctTree(ThreeDBounds(minx, maxx, miny, maxy, minz, maxz))
+    root.addAll(points)
+    return Pair(points, root)
 }
 
 
