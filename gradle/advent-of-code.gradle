@@ -1,0 +1,58 @@
+tasks.register('stubAdventOfCodeDay') {
+    group = 'advent of code'
+    description = 'Create an Advent of Code Kotlin day and its sample/input resources'
+
+    def packageName = providers.gradleProperty('aocPackage').orNull
+    def dayText = providers.gradleProperty('aocDay').orNull
+    def sourceRootPath = layout.projectDirectory.dir('src/main/java').asFile.absolutePath
+    def resourceRootPath = layout.projectDirectory.dir('src/main/resources/advent/five').asFile.absolutePath
+
+    doLast {
+        if (!packageName || !dayText) {
+            throw new GradleException('Usage: gradlew stubAdventOfCodeDay -PaocPackage=<package> -PaocDay=<day>')
+        }
+
+        if (!(packageName ==~ /[A-Za-z_]\w*(\.[A-Za-z_]\w*)*/)) {
+            throw new GradleException("Invalid Kotlin package: ${packageName}")
+        }
+
+        if (!(dayText ==~ /\d+/) || dayText.toInteger() !in 1..25) {
+            throw new GradleException("Day must be a number from 1 through 25: ${dayText}")
+        }
+
+        def day = dayText.toInteger()
+        def packagePath = packageName.replace('.', File.separator)
+        def sourceDirectory = new File(sourceRootPath, packagePath)
+        def sourceFile = new File(sourceDirectory, "Five${day}.kt")
+        def resourceDirectory = new File(resourceRootPath)
+        def sampleFile = new File(resourceDirectory, "sample${day}.txt")
+        def inputFile = new File(resourceDirectory, "input${day}.txt")
+
+        def existing = [sourceFile, sampleFile, inputFile].findAll { it.exists() }
+        if (!existing.isEmpty()) {
+            throw new GradleException("Refusing to overwrite existing file(s): ${existing*.path.join(', ')}")
+        }
+
+        sourceDirectory.mkdirs()
+        resourceDirectory.mkdirs()
+        sourceFile.text = """package ${packageName}
+
+import org.mavriksc.messin.random.readFile
+
+fun main() {
+    val sampleOrInput = \"sample\"
+    val input = \"advent/five/\${sampleOrInput}${day}.txt\".readFile()
+    day${day}partOne(input)
+    day${day}partTwo(input)
+}
+
+fun day${day}partOne(input: List<String>): Nothing = TODO(\"Implement part one\")
+
+fun day${day}partTwo(input: List<String>): Nothing = TODO(\"Implement part two\")
+"""
+        sampleFile.text = ''
+        inputFile.text = ''
+
+        logger.lifecycle("Created ${sourceFile}, ${sampleFile}, and ${inputFile}")
+    }
+}

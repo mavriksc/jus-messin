@@ -67,3 +67,5 @@ tasks.register('runSudokuWfc', JavaExec) {
     mainClass = 'org.mavriksc.messin.random.ValidSudokuKt'
     classpath = sourceSets.main.runtimeClasspath
 }
+
+apply from: 'gradle/advent-of-code.gradle'
