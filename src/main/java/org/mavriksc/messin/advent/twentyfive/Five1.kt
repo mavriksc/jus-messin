@@ -8,7 +8,7 @@ fun main() {
 
 private const val sampleOrInput = "sample"
 
-private fun dayOneInput() = "advent/five/${sampleOrInput}1.txt".readFile()
+private fun dayOneInput() = "advent/twentyfive/${sampleOrInput}1.txt".readFile()
 
 fun partOne() {
     var dial = 50

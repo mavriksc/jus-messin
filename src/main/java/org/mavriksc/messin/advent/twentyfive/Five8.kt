@@ -5,7 +5,7 @@ import kotlin.math.sqrt
 
 fun main() {
     val sampleOrInput = "input"
-    val input = "advent/five/${sampleOrInput}8.txt".readFile()
+val input = "advent/twentyfive/${sampleOrInput}8.txt".readFile()
     fiveEightPartOne(input)
     fiveEightPartTwo(input)
 }

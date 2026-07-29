@@ -8,7 +8,7 @@ fun main() {
 }
 
 private fun ceresSearchPartOne() {
-    val input = "advent/24/4/input.txt".readFile()
+val input = "advent/twentyfour/4/input.txt".readFile()
     val ans = input.mapIndexed { row, s ->
         s.mapIndexed { col, c -> if (c == 'X') getStrings(input, row, col).count { it == "XMAS" } else 0 }.sum()
     }.sum()
@@ -36,7 +36,7 @@ fun getStrings(input: List<String>, row: Int, col: Int): List<String> {
 }
 
 fun ceresSearchPartTwo() {
-    val input = "advent/24/4/input.txt".readFile()
+val input = "advent/twentyfour/4/input.txt".readFile()
     val ans = input.mapIndexed { row, s ->
         s.mapIndexed { col, c -> if (c == 'A' && isXmas(input, row, col)) 1 else 0 }.sum()
     }.sum()

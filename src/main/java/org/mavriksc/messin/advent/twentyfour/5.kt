@@ -41,7 +41,7 @@ fun printQueuePartTwo() {
 
 }
 fun getInput(): Pair<List<List<Int>>, List<List<Int>>> {
-    val lines = "advent/24/5/input.txt".readFile()
+val lines = "advent/twentyfour/5/input.txt".readFile()
     val lb = lines.indexOf("")
     val orderings = (0 until lb).map { lines[it].split('|').map(String::toInt) }
     //println(orderings.joinToString("\n"))

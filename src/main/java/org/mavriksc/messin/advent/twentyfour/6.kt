@@ -9,7 +9,7 @@ fun main() {
 fun guardGallivantPartOne() {
     val indicator = ">v<^"
     val dirs = listOf(Pair(0, 1), Pair(1, 0), Pair(0, -1), Pair(-1, 0))
-    val lines = "advent/24/6/input.txt".readFile()
+val lines = "advent/twentyfour/6/input.txt".readFile()
     val visited = mutableSetOf<Pair<Int, Int>>()
     var (row, col) = lines
         .filter { it.contains("[$indicator]".toRegex()) }

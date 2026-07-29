@@ -5,7 +5,7 @@ import kotlin.math.absoluteValue
 
 fun main() {
     val sampleOrInput = "input"
-    val input = "advent/five/${sampleOrInput}9.txt".readFile()
+val input = "advent/twentyfive/${sampleOrInput}9.txt".readFile()
     twentyFiveNinePartOne(input)
     twentyFiveNinePartTwo(input)
 }
@@ -125,4 +125,3 @@ fun Pair<Pair<Long, Long>, Pair<Long, Long>>.oppositeToAll(): List<Pair<Long, Lo
 
 fun List<Pair<Long, Long>>.toPath(): List<Pair<Pair<Long, Long>, Pair<Long, Long>>> =
     mapIndexed { i, p1 -> Pair(p1, this[(i + 1) % this.size]) }
-

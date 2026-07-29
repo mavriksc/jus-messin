@@ -2,16 +2,21 @@ tasks.register('stubAdventOfCodeDay') {
     group = 'advent of code'
     description = 'Create an Advent of Code Kotlin day and its sample/input resources'
 
+    def yearText = providers.gradleProperty('aocYear').orNull
     def packageName = providers.gradleProperty('aocPackage').orNull
     def dayText = providers.gradleProperty('aocDay').orNull
     def sourceRootPath = layout.projectDirectory.dir('src/main/java').asFile.absolutePath
-    def resourceRootPath = layout.projectDirectory.dir('src/main/resources/advent/five').asFile.absolutePath
-
+    def resourceBasePath = layout.projectDirectory.dir('src/main/resources').asFile.absolutePath
     doLast {
-        if (!packageName || !dayText) {
-            throw new GradleException('Usage: gradlew stubAdventOfCodeDay -PaocPackage=<package> -PaocDay=<day>')
+        if (!yearText || !dayText) {
+            throw new GradleException('Usage: gradlew stubAdventOfCodeDay -PaocYear=<text> -PaocDay=<day> [-PaocPackage=<package>]')
         }
 
+        if (!(yearText ==~ /[A-Za-z_][A-Za-z0-9_]*/)) {
+            throw new GradleException("Year must be a Kotlin package name component: ${yearText}")
+        }
+
+        packageName = packageName ?: "org.mavriksc.messin.advent.${yearText}"
         if (!(packageName ==~ /[A-Za-z_]\w*(\.[A-Za-z_]\w*)*/)) {
             throw new GradleException("Invalid Kotlin package: ${packageName}")
         }
@@ -23,8 +28,8 @@ tasks.register('stubAdventOfCodeDay') {
         def day = dayText.toInteger()
         def packagePath = packageName.replace('.', File.separator)
         def sourceDirectory = new File(sourceRootPath, packagePath)
-        def sourceFile = new File(sourceDirectory, "Five${day}.kt")
-        def resourceDirectory = new File(resourceRootPath)
+        def sourceFile = new File(sourceDirectory, "Day${day}.kt")
+        def resourceDirectory = new File(resourceBasePath, "advent/${yearText}")
         def sampleFile = new File(resourceDirectory, "sample${day}.txt")
         def inputFile = new File(resourceDirectory, "input${day}.txt")
 
@@ -41,7 +46,7 @@ import org.mavriksc.messin.random.readFile
 
 fun main() {
     val sampleOrInput = \"sample\"
-    val input = \"advent/five/\${sampleOrInput}${day}.txt\".readFile()
+    val input = \"advent/${yearText}/\${sampleOrInput}${day}.txt\".readFile()
     day${day}partOne(input)
     day${day}partTwo(input)
 }

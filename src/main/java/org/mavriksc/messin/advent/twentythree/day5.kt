@@ -3,7 +3,7 @@ package org.mavriksc.messin.advent.twentythree
 import org.mavriksc.messin.random.readFile
 
 fun main() {
-    val lines = "advent/23/5i.txt".readFile()
+val lines = "advent/twentythree/5i.txt".readFile()
     //fivePart1(lines)
     fivePart2(lines)
 }

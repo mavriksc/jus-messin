@@ -3,7 +3,7 @@ package org.mavriksc.messin.advent.twentyfive
 import org.mavriksc.messin.random.readFile
 fun main() {
     val sampleOrInput = "sample"
-    val input = "advent/five/${sampleOrInput}7.txt".readFile()
+val input = "advent/twentyfive/${sampleOrInput}7.txt".readFile()
     fiveDaySevenPartOne(input)
     fiveDaySevenPartTwo(input)
 }

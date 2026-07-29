@@ -5,7 +5,7 @@ import org.mavriksc.messin.random.readFile
 fun main() {
 
     val sampleOrInput = "sample"
-    val input = "advent/five/${sampleOrInput}6.txt".readFile()
+val input = "advent/twentyfive/${sampleOrInput}6.txt".readFile()
     println(fiveDaySixPartOne(input))
     println(fiveDaySixPartTwo(input))
 }
