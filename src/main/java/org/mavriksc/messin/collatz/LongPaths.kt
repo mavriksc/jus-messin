@@ -21,16 +21,22 @@ private val consoleColors = mapOf(
 //703 : 00000000001010111111
 // add a step where we print before adding 1
 fun main() {
-    var start = "313131".toULong(6)
+    val initialValue = "313131".toULong(6)
     val values = buildList {
-        while (start != 1uL) {
-            add(start)
-            if (start % 2uL == 0uL) {
-                start /= 2uL
+        var value = initialValue
+        add(value)
+        while (value != 1uL) {
+            if (value % 2uL == 0uL) {
+                value = value shr 1
+                add(value)
             } else {
-                start *= 3uL
-                add(start)
-                start += 1uL
+                val originalValue = value
+                value = value shl 1
+                add(value)
+                value += originalValue
+                add(value)
+                value += 1uL
+                add(value)
             }
         }
     }
@@ -44,6 +50,7 @@ fun main() {
         val coloredRadix = value.toColoredString(radix, radixWidth)
         println("${value.toString().padStart(decimalWidth, ' ')} : $coloredRadix : ${value.countOneBits()}")
     }
+    println(values.size)
 }
 
 fun colorString(s: String, radix: Int): String {
@@ -56,6 +63,6 @@ fun colorString(s: String, radix: Int): String {
     }
 }
 
-fun ULong.toColoredString(radix:Int,padLength:Int): String {
+fun ULong.toColoredString(radix: Int, padLength: Int): String {
     return colorString(this.toString(radix).padStart(padLength, '0'), radix)
 }
