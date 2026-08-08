@@ -21,7 +21,7 @@ private val consoleColors = mapOf(
 //703 : 00000000001010111111
 // add a step where we print before adding 1
 fun main() {
-    val initialValue = "313131".toULong(6)
+    val initialValue = "11010110010110001".toULong(2)
     val values = buildList {
         var value = initialValue
         add(value)
