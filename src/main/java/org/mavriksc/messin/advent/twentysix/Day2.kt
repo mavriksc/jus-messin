@@ -2,9 +2,6 @@ package org.mavriksc.messin.advent.twentysix
 
 import org.mavriksc.messin.random.readFile
 
-private val waypoints = "roygbv".mapIndexed { index, ch -> Pair(ch, index) }.toMap()
-
-
 fun main() {
     val sampleOrInput = "input"
     val input = "advent/twentysix/${sampleOrInput}2.txt".readFile()
@@ -13,6 +10,7 @@ fun main() {
 }
 
 fun day2partOne(input: List<String>) {
+    val waypoints = "roygbv".mapIndexed { index, ch -> Pair(ch, index) }.toMap()
     input.forEach { line ->
         //if next index is the same or less than the last we need to go to the next set
         var total = 0
