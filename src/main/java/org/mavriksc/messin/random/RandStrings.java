@@ -8,7 +8,7 @@ public class RandStrings {
     public static void main(String[] args){
         Integer[] nums = {1,2,5,6,9,5,5,4,8};
         for (int i = 0; i < 20; i++) {
-            System.out.println(RandomStringUtils.randomAlphabetic(8).replaceAll("I","i").replaceAll("l","L"));
+            System.out.println(RandomStringUtils.secure().nextAlphabetic(8).replaceAll("I","i").replaceAll("l","L"));
         }
         System.out.println(countOccurencesofIntInarrayRec(nums,5));
     }

@@ -24,6 +24,8 @@
 hs_err_pid*
 
 /.gradle
+/.gradle-codex/
+/.codex-build/
 /build
 /.idea
 /.settings
@@ -32,6 +34,7 @@ hs_err_pid*
 /src/main/resources/obrc/measurements3.txt
 out/
 /graphify-out/
+**/.lake/
 /.kcp
 /1000p.txt
 /src/main/resources/advent/

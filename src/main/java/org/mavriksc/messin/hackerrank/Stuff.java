@@ -121,7 +121,7 @@ public class Stuff {
     static void currencyFormatter(double amount){
 
         String us = NumberFormat.getCurrencyInstance(Locale.US).format(amount);
-        String india = NumberFormat.getCurrencyInstance(new Locale("en","IN")).format(amount);
+        String india = NumberFormat.getCurrencyInstance(Locale.of("en","IN")).format(amount);
         String china = NumberFormat.getCurrencyInstance(Locale.CHINA).format(amount);
         String france = NumberFormat.getCurrencyInstance(Locale.FRANCE).format(amount);
 

@@ -14,7 +14,7 @@ public class JSONTest {
         try {
             company.put("name", "this company has an ' in the name and things");
             company.put("id", 1256855L);
-            company.put("active", new Boolean(true));
+            company.put("active", Boolean.TRUE);
             company.put("label", "this company has an ' in the name and things");
             user.put("id", 1337L);
             user.put("tx", "America/Chicago");

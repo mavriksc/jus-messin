@@ -1,7 +1,8 @@
 package org.mavriksc.messin.random;
 
 import java.io.IOException;
-import java.net.URL;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -12,9 +13,9 @@ public class ImageTesting {
     private static final String GIF = "https://media.giphy.com/media/13gvXfEVlxQjDO/giphy.gif";
 
 
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException, URISyntaxException {
 
-        byte[] image = ImageUtil.getBinaryFile(new URL(BAD_IMAGE1));
+        byte[] image = ImageUtil.getBinaryFile(new URI(BAD_IMAGE1).toURL());
         System.out.println("IMAGE VALID?:" + ImageUtil.isValidImage(image));
         byte[] image300 = ImageUtil.scaleImageToSquare(image, 300);
         byte[] image80 = ImageUtil.scaleImageToSquare(image, 80);

@@ -4,7 +4,8 @@ import org.apache.commons.io.FileUtils;
 
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
+import java.net.URI;
+import java.net.URISyntaxException;
 
 public class WriteJsonToFile {
 
@@ -14,11 +15,11 @@ public class WriteJsonToFile {
 
         try {
             FileUtils.copyURLToFile(
-                    new URL(url)
+                    new URI(url).toURL()
                     , new File(filePathToSave),
                     5000,
                     5000);
-        } catch (IOException e) {
+        } catch (IOException | URISyntaxException e) {
             e.printStackTrace();
         }
 

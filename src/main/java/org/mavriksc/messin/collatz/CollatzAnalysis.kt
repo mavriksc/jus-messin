@@ -22,6 +22,7 @@ private val primeIndexCache: MutableMap<BigInteger, Int> by lazy {
 }
 
 data class FactorPower(val prime: BigInteger, val exponent: Int)
+data class PrimeNumberSystemTerm(val primeIndex: Int, val prime: BigInteger, val exponent: Int)
 
 data class TowerInfo(val oddCore: Long, val height: Int)
 
@@ -154,6 +155,16 @@ fun primeNumberSystemValue(value: Long): BigInteger {
         acc + BigInteger.valueOf(factor.exponent.toLong()) * TEN.pow(index)
     }
 }
+
+/** Lossless sparse form of the prime-index exponent encoding. */
+fun primeNumberSystemTerms(value: Long): List<PrimeNumberSystemTerm> =
+    factorize(value).map { factor ->
+        PrimeNumberSystemTerm(
+            primeIndex = primeIndex(factor.prime),
+            prime = factor.prime,
+            exponent = factor.exponent
+        )
+    }
 
 private fun primeIndex(prime: BigInteger): Int {
     primeIndexCache[prime]?.let { return it }

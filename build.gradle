@@ -1,7 +1,6 @@
 plugins {
     id 'java'
     id 'org.jetbrains.kotlin.jvm' version '2.4.0-Beta2'
-    id "org.jetbrains.kotlin.plugin.lombok" version '2.4.0-Beta2'
 }
 
 group = 'org.mavriksc'
@@ -9,13 +8,14 @@ version = '1.0-SNAPSHOT'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(26)
     }
 }
 
 repositories {
     mavenCentral()
 }
+apply from: 'gradle/advent-of-code.gradle'
 
 dependencies {
 
@@ -57,15 +57,7 @@ dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2'
     implementation 'org.ojalgo:ojalgo:55.2.0'
 
-    compileOnly 'org.projectlombok:lombok:1.18.38'
     testImplementation 'org.jetbrains.kotlin:kotlin-test'
-}
-
-kotlin {
-    jvmToolchain(21)
-    compilerOptions {
-        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
-    }
 }
 
 tasks.register('runSudokuWfc', JavaExec) {
@@ -74,4 +66,86 @@ tasks.register('runSudokuWfc', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
 }
 
-apply from: 'gradle/advent-of-code.gradle'
+tasks.register('runCollatzBitPatterns', JavaExec) {
+    dependsOn classes
+    mainClass = 'org.mavriksc.messin.collatz.BitPatternAnalysisKt'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+tasks.register('runBufferedWindowAnalysis', JavaExec) {
+    dependsOn classes
+    mainClass = 'org.mavriksc.messin.collatz.BufferedWindowAnalysisKt'
+    classpath = sourceSets.main.runtimeClasspath
+    if (project.hasProperty('allBufferedCores')) {
+        args 'all'
+    } else if (project.hasProperty('coverageWidth')) {
+        args 'coverage', project.property('coverageWidth').toString()
+    } else if (project.hasProperty('bufferedCore')) {
+        args project.property('bufferedCore').toString(), project.findProperty('bufferedSteps')?.toString() ?: '4'
+    }
+}
+
+tasks.register('runCollatzFactorExcursionAnalysis', JavaExec) {
+    dependsOn classes
+    mainClass = 'org.mavriksc.messin.collatz.CollatzFactorExcursionAnalysisKt'
+    classpath = sourceSets.main.runtimeClasspath
+    args project.findProperty('factorMinWidth')?.toString() ?: '8',
+         project.findProperty('factorMaxWidth')?.toString() ?: '16',
+         project.findProperty('factorTopPerWidth')?.toString() ?: '5',
+         project.findProperty('factorOutput')?.toString() ?: 'build/collatz-factor-excursion'
+}
+
+tasks.register('runCollatzSplitPatternAnalysis', JavaExec) {
+    dependsOn classes
+    mainClass = 'org.mavriksc.messin.collatz.CollatzSplitPatternAnalysisKt'
+    classpath = sourceSets.main.runtimeClasspath
+    args project.findProperty('splitMinWidth')?.toString() ?: '8',
+         project.findProperty('splitMaxWidth')?.toString() ?: '16',
+         project.findProperty('splitOutput')?.toString() ?: 'build/collatz-split-factor-analysis'
+}
+
+tasks.register('runWideCollatz', JavaExec) {
+    dependsOn classes
+    mainClass = 'org.mavriksc.messin.collatz.WideBinaryCollatzKt'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+tasks.register('runCollatzInteger', JavaExec) {
+    dependsOn classes
+    mainClass = 'org.mavriksc.messin.collatz.CollatzIntegerKt'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+tasks.register('runLinkedCollatzInteger', JavaExec) {
+    dependsOn classes
+    mainClass = 'org.mavriksc.messin.collatz.LinkedCollatzIntegerKt'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+tasks.register('compareCollatzIntegers', JavaExec) {
+    dependsOn classes
+    mainClass = 'org.mavriksc.messin.collatz.CollatzIntegerComparisonKt'
+    classpath = sourceSets.main.runtimeClasspath
+    args project.findProperty('collatzBits')?.toString() ?: '65536',
+         project.findProperty('collatzSeed')?.toString() ?: '20261126',
+         project.findProperty('collatzRounds')?.toString() ?: '5',
+         project.findProperty('collatzWarmups')?.toString() ?: '2'
+}
+
+tasks.register('runCollatzLaunchWidthScan', JavaExec) {
+    dependsOn classes
+    mainClass = 'org.mavriksc.messin.collatz.LaunchWidthScan'
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+
+tasks.register('runStructuredCollatzLaunches', JavaExec) {
+    dependsOn classes
+    mainClass = 'org.mavriksc.messin.collatz.StructuredLaunchExperiment'
+    classpath = sourceSets.main.runtimeClasspath
+    args project.findProperty('launchWords')?.toString() ?: '10000',
+         project.findProperty('launchSteps')?.toString() ?: '400000',
+         project.findProperty('launchOutput')?.toString() ?: 'collatz-out/profiled-launch-10000-words',
+         project.findProperty('launchFamilies')?.toString() ?: 'record-4-gap25,record-c-gap25',
+         project.findProperty('launchMode')?.toString() ?: 'window'
+}

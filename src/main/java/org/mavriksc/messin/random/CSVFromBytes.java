@@ -1,7 +1,5 @@
 package org.mavriksc.messin.random;
 
-import org.apache.commons.lang3.StringUtils;
-
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,7 +17,7 @@ public class CSVFromBytes {
             if (is.read(b1, 0, b1.length) != -1) {
                 String s = new String(b1, Charset.defaultCharset());
                 String[] split = s.split("\n");
-                boolean verify = StringUtils.equalsIgnoreCase(split[0].trim(), "esn");
+                boolean verify = "esn".equalsIgnoreCase(split[0].trim());
                 System.out.println(verify);
             }
         }

@@ -32,7 +32,7 @@ public class TestCurrency {
         Locale l;
         if (locale != null && !locale.isEmpty()) {
             String[] lSplit = locale.split("_");
-            l = new Locale(lSplit[0], lSplit[1]);
+            l = Locale.of(lSplit[0], lSplit[1]);
         } else {
             l = Locale.CANADA;
         }
@@ -62,7 +62,7 @@ public class TestCurrency {
         
         String l = "en";
         String c = "CA";
-        Locale loc = new Locale(l,c);
+        Locale loc = Locale.of(l,c);
         
         System.out.println("RESULT: " + result);
         System.out.println("Original CA+CA: " + commaSepratedPrice(price));

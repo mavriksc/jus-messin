@@ -15,7 +15,7 @@ public class TBooli {
      * @param args
      */
     public static void main(String[] args) {
-        Boolean b = new Boolean("true");
+        Boolean b = Boolean.valueOf("true");
         if ((Boolean)null) {
             System.out.println("the boolean was true");
         } else {

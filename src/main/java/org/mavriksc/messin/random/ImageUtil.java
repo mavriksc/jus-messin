@@ -15,6 +15,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 
 public class ImageUtil {
@@ -108,7 +110,7 @@ public class ImageUtil {
     static byte[] getBytes(String urlString) {
         URL url = null;
         try {
-            url = new URL(urlString);
+            url = new URI(urlString).toURL();
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             try (InputStream is = url.openStream()) {
                 byte[] byteChunk = new byte[4096]; // Or whatever size you want to read in at a time.
@@ -123,7 +125,7 @@ public class ImageUtil {
                 // Perform any other exception handling that's appropriate.
             }
             return baos.toByteArray();
-        } catch (MalformedURLException e) {
+        } catch (MalformedURLException | URISyntaxException e) {
             e.printStackTrace();
         }
         return null;

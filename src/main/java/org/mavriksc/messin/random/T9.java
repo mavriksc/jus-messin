@@ -20,10 +20,10 @@ public class T9 {
         for (String c : chars) {
             String k = "";
             int presses = 0;
-            for (Map.Entry e : getT9().entrySet()) {
-                if (((List<String>) e.getValue()).contains(c)) {
-                    k = (String) e.getKey();
-                    presses = ((List<String>) e.getValue()).indexOf(c) + 1;
+            for (Map.Entry<String, List<String>> e : getT9().entrySet()) {
+                if (e.getValue().contains(c)) {
+                    k = e.getKey();
+                    presses = e.getValue().indexOf(c) + 1;
                 }
             }
             if ("".equals(k) || presses == 0) {

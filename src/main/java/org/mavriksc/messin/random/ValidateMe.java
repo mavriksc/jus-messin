@@ -1,7 +1,7 @@
 
 package org.mavriksc.messin.random;
 
-import org.hibernate.validator.constraints.NotEmpty;
+import javax.validation.constraints.NotEmpty;
 
 import javax.validation.constraints.Pattern;
 
