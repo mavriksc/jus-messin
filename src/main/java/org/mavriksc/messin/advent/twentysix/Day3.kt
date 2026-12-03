@@ -40,7 +40,7 @@ fun calculateRotations(row: Int, col: Int, rows: Int, cols: Int, input: List<Str
     return (1..maxDrop).sumOf { drop ->
         (1..maxShift).sumOf { shift ->
             if (drop + shift <= maxHeight) {
-                if (input[row][col] == '#' && input[row + drop][col + shift] == '#' && input[row + drop + shift][col + shift - drop] == '#' && input[row + shift][col - drop] == '#') 1
+                if (input[row + drop][col + shift] == '#' && input[row + drop + shift][col + shift - drop] == '#' && input[row + shift][col - drop] == '#') 1
                 else 0
             } else 0
         }
